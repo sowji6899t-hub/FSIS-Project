@@ -1,0 +1,44 @@
+.home-container {
+  height: 100vh;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Dark overlay for readability */
+.overlay {
+  
+  padding: 60px;
+  text-align: center;
+  border-radius: 15px;
+  color: white;
+}
+
+.home-title {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+.home-subtitle {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+/* Get Started Button */
+.get-started-btn {
+  display: inline-block;
+  padding: 12px 30px;
+  background: linear-gradient(to right, #4facfe, #00f2fe);
+  color: white;
+  text-decoration: none;
+  border-radius: 25px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.get-started-btn:hover {
+  transform: scale(1.05);
+  background: linear-gradient(to right, #00c6ff, #0072ff);
+}
