@@ -1,11 +1,11 @@
-import axios from "axios";
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
-import bg from "../assets/login-bg.jpg";
+import loginHero from "../assets/login-hero.jpg";
 import "./Login.css";
 
 function Login() {
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [remember, setRemember] = useState(false);
@@ -13,73 +13,103 @@ function Login() {
 
   const navigate = useNavigate();
 
-  const handleLogin = async () => {
-    try {
-      const res = await axios.post("http://localhost:5000/api/users/login", {
-        email,
-        password,
-      });
+  const handleLogin = () => {
+
+    const storedUser = JSON.parse(localStorage.getItem("user")); // 🔥 add chesanu
+
+    if (!storedUser) {
+      alert("Please register first ❌");
+      return;
+    }
+
+    if (email === storedUser.email && password === storedUser.password) {
 
       if (remember) {
-        localStorage.setItem("token", res.data.token);
+        localStorage.setItem("token", "dummy-token");
       } else {
-        sessionStorage.setItem("token", res.data.token);
+        sessionStorage.setItem("token", "dummy-token");
       }
 
+      alert("Login Successful ✅");
+
       navigate("/dashboard");
-    } catch (err) {
-      alert("Login Failed");
+
+    } else {
+      alert("Invalid Email or Password ❌");
     }
   };
 
   return (
-    <div
-      className="login-page"
-      style={{ backgroundImage: `url(${bg})` }}
-    >
-      <div className="form-container">
-        <h2 className="login-title">Login</h2>
 
-        <input
-          type="email"
-          placeholder="Enter Email"
-          onChange={(e) => setEmail(e.target.value)}
-        />
+    <div className="login-container">
 
-        {/* Password with Eye Icon */}
-<div className="password-field">
-  <input
-    type={showPassword ? "text" : "password"}
-    placeholder="Enter Password"
-    value={password}
-    onChange={(e) => setPassword(e.target.value)}
-  />
+      <div className="login-form-side">
 
-  <span
-    className="toggle-icon"
-    onClick={() => setShowPassword(!showPassword)}
-  >
-    {showPassword ? <FaEyeSlash /> : <FaEye />}
-  </span>
-</div>
+        <div className="form-container">
 
-        <div className="login-options">
-          <label className="remember-me">
+          <h1 className="welcome-heading">
+            <span>Welcome to FSIS Portal!</span>
+          </h1>
+
+          <h2 className="login-title">Login</h2>
+
+          <input
+            type="email"
+            placeholder="Enter Email"
+            onChange={(e) => setEmail(e.target.value)}
+          />
+
+          <div className="password-field">
+
             <input
-              type="checkbox"
-              onChange={(e) => setRemember(e.target.checked)}
+              type={showPassword ? "text" : "password"}
+              placeholder="Enter Password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
             />
-            <span>Remember Me</span>
-          </label>
 
-          <Link to="/forgot-password" className="forgot-link">
-            Forgot Password?
-          </Link>
+            <span
+              className="toggle-icon"
+              onClick={() => setShowPassword(!showPassword)}
+            >
+              {showPassword ? <FaEyeSlash /> : <FaEye />}
+            </span>
+
+          </div>
+
+          <div className="login-options">
+
+            <label className="remember-me">
+              <input
+                type="checkbox"
+                onChange={(e) => setRemember(e.target.checked)}
+              />
+              <span>Remember Me</span>
+            </label>
+
+            <Link to="/forgot-password" className="forgot-link">
+              Forgot Password?
+            </Link>
+
+          </div>
+
+          <button onClick={handleLogin}>Login</button>
+
+          <p className="register-link">
+            Don't have account? <Link to="/register">Register</Link>
+          </p>
+
         </div>
 
-        <button onClick={handleLogin}>Login</button>
       </div>
+
+      <div
+        className="login-image"
+        style={{ backgroundImage: `url(${loginHero})` }}
+      ></div>
+
     </div>
+
   );
 }
 

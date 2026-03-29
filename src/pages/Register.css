@@ -1,80 +1,98 @@
-/* Full Screen Background */
-.register-page {
+/* PAGE LAYOUT */
+.register-container {
+  display: flex;
   height: 100vh;
   width: 100%;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  overflow: hidden;
 }
 
-/* Glass Effect Card */
-.form-container {
-  width: 360px;
-  padding: 40px;
-
-  background: rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(12px);
-
-  border-radius: 15px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
-
+/* LEFT SIDE FORM */
+.form-side {
+  flex: 1;
   display: flex;
   flex-direction: column;
-}
-.form-container select {
-  padding: 10px;
-  margin-bottom: 15px;
-  border-radius: 8px;
-  border: none;
-  outline: none;
+  align-items: center;
+  justify-content: center;
+  background: #f5f7ff;
 }
 
-/* Title */
-.register-title {
-  text-align: center;
-  margin-bottom: 20px;
-  color: white;
+/* TITLE */
+.title {
   font-size: 24px;
+  margin-bottom: 20px;
   font-weight: bold;
 }
 
-/* Inputs */
-.form-container input {
+/* FORM BOX */
+.form-box {
+  width: 320px;
+  padding: 20px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+
+/* INPUTS */
+.form-box input,
+.form-box select {
+  width: 93%;
   padding: 10px;
-  margin-bottom: 15px;
-  border-radius: 8px;
-  border: none;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 10px;
+}
+
+/* FOCUS EFFECT */
+.form-box input:focus,
+.form-box select:focus {
   outline: none;
+  border: 1px solid #5b6cff;
 }
 
-/* Button */
-.submit-btn {
-  padding: 10px;
-  border-radius: 8px;
+/* BUTTON */
+.register-btn {   /* 🔥 name match chesanu JSX tho */
+  width: 100%;    /* ❌ 105% remove chesanu */
+  padding: 12px;
   border: none;
-  background: linear-gradient(to right, #00c6ff, #0072ff);
+  border-radius: 6px;
+  background: #5b6cff;
   color: white;
-  font-weight: bold;
   cursor: pointer;
-  transition: 0.3s;
+  font-size: 15px;
 }
 
-.submit-btn:hover {
-  opacity: 0.9;
+/* BUTTON HOVER */
+.register-btn:hover {
+  box-shadow: 0 0 10px #5b6cff;
 }
 
-/* Login text */
-.login-text {
-  margin-top: 15px;
+/* TEXT */
+.form-box p {
   text-align: center;
-  color: white;
+  font-size: 14px;
+  margin-top: 10px;
 }
 
-.login-link {
-  color: yellow;
-  text-decoration: none;
+/* RIGHT IMAGE */
+.image-side {
+  flex: 1;
+  height: 100vh;
+  background-size: cover;
+  background-position: center; /* 🔥 top → center */
+  background-repeat: no-repeat;
+
+  /* ❌ zoom problem remove */
+  transform: scale(1.1); 
+}
+
+/* 🔥 RESPONSIVE */
+@media (max-width: 768px) {
+  .register-container {
+    flex-direction: column;
+  }
+
+  .image-side {
+    height: 200px;
+  }
 }

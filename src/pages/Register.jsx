@@ -1,23 +1,21 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
-import bg from "../assets/register-bg.jpg";
+import hero from "../assets/register-hero.jpg";
 import "./Register.css";
 
 function Register() {
 
-  const [showPassword, setShowPassword] = useState(false);
-  const [role, setRole] = useState("");
+  const navigate = useNavigate();
+
   const [formData, setFormData] = useState({
     username: "",
     email: "",
     password: "",
     confirmPassword: "",
     rollNumber: "",
-    employeeId: "",
     department: "",
-    year: "",
+    passoutYear: "",
     section: "",
-    designation: "",
     phone: ""
   });
 
@@ -25,136 +23,135 @@ function Register() {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
+  // ✅ FORM SUBMIT FUNCTION
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    // validation
+    if (formData.password !== formData.confirmPassword) {
+      alert("Passwords do not match ❌");
+      return;
+    }
+
+    // 🔥 user data save (ADDED)
+    localStorage.setItem("user", JSON.stringify(formData));
+
+    // success message
+    alert("Successfully Registered ✅");
+
+    // redirect to login
+    setTimeout(() => {
+      navigate("/login");
+    }, 2000);
+  };
+
   return (
-    <div
-      className="register-page"
-      style={{ backgroundImage: `url(${bg})` }}
-    >
-      <div className="form-container">
-        <h2 className="register-title">Register</h2>
 
-        <input
-          type="text"
-          name="username"
-          placeholder="Full Name"
-          onChange={handleChange}
-        />
+    <div className="register-container">
 
-        <input
-          type="email"
-          name="email"
-          placeholder="Email"
-          onChange={handleChange}
-        />
+      {/* LEFT FORM */}
+      <div className="form-side">
 
-        {/* Role Selection */}
-        <select
-          name="role"
-          onChange={(e) => setRole(e.target.value)}
-        >
-          <option value="">Select Role</option>
-          <option value="student">Student</option>
-          <option value="faculty">Faculty</option>
-        </select>
+        <h2 className="title">Student Register Form</h2>
 
-        {/* Student Fields */}
-        {role === "student" && (
-          <>
-            <input
-              type="text"
-              name="rollNumber"
-              placeholder="Roll Number"
-              onChange={handleChange}
-            />
+        <form className="form-box" onSubmit={handleSubmit}>
 
-            <input
-              type="text"
-              name="department"
-              placeholder="Department"
-              onChange={handleChange}
-            />
+          <input
+            type="text"
+            name="username"
+            placeholder="Full Name"
+            onChange={handleChange}
+            required
+          />
 
-            <input
-              type="text"
-              name="year"
-              placeholder="Year (1st / 2nd / 3rd)"
-              onChange={handleChange}
-            />
+          <input
+            type="email"
+            name="email"
+            placeholder="Email"
+            onChange={handleChange}
+            required
+          />
 
-            <input
-              type="text"
-              name="section"
-              placeholder="Section"
-              onChange={handleChange}
-            />
+          <input
+            type="text"
+            name="rollNumber"
+            placeholder="Roll Number"
+            onChange={handleChange}
+            required
+          />
 
-            <input
-              type="text"
-              name="phone"
-              placeholder="Phone Number"
-              onChange={handleChange}
-            />
-          </>
-        )}
+          <input
+            type="text"
+            name="department"
+            placeholder="Department"
+            onChange={handleChange}
+            required
+          />
 
-        {/* Faculty Fields */}
-        {role === "faculty" && (
-          <>
-            <input
-              type="text"
-              name="employeeId"
-              placeholder="Employee ID"
-              onChange={handleChange}
-            />
+          <select
+            name="passoutYear"
+            onChange={handleChange}
+            required
+          >
+            <option value="">Passout Year</option>
+            <option>2023</option>
+            <option>2024</option>
+            <option>2025</option>
+            <option>2026</option>
+          </select>
 
-            <input
-              type="text"
-              name="department"
-              placeholder="Department"
-              onChange={handleChange}
-            />
+          <input
+            type="text"
+            name="section"
+            placeholder="Section"
+            onChange={handleChange}
+            required
+          />
 
-            <input
-              type="text"
-              name="designation"
-              placeholder="Designation"
-              onChange={handleChange}
-            />
+          <input
+            type="text"
+            name="phone"
+            placeholder="Phone Number"
+            onChange={handleChange}
+            required
+          />
 
-            <input
-              type="text"
-              name="phone"
-              placeholder="Phone Number"
-              onChange={handleChange}
-            />
-          </>
-        )}
+          <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            onChange={handleChange}
+            required
+          />
 
-        {/* Password */}
-        <input
-          type={showPassword ? "text" : "password"}
-          name="password"
-          placeholder="Password"
-          onChange={handleChange}
-        />
+          <input
+            type="password"
+            name="confirmPassword"
+            placeholder="Confirm Password"
+            onChange={handleChange}
+            required
+          />
 
-        <input
-          type={showPassword ? "text" : "password"}
-          name="confirmPassword"
-          placeholder="Confirm Password"
-          onChange={handleChange}
-        />
+          <button type="submit" className="register-btn">
+            Register
+          </button>
 
-        <button className="submit-btn">Submit</button>
+          <p>
+            Already have account? <Link to="/login">Login</Link>
+          </p>
 
-        <p className="login-text">
-          Already have an account?{" "}
-          <Link to="/login" className="login-link">
-            Login
-          </Link>
-        </p>
+        </form>
+
       </div>
+
+      {/* RIGHT IMAGE */}
+      <div
+        className="image-side"
+        style={{ backgroundImage: `url(${hero})` }}
+      ></div>
+
     </div>
+
   );
 }
 

@@ -1,0 +1,87 @@
+.sidebar {
+  width: 200px;
+  background: linear-gradient(135deg, #53a9d8, #d288dc);
+  color: white;
+  padding: 20px;
+  min-height: 100vh;
+
+  /* ✅ ADD THIS */
+  display: flex;
+  flex-direction: column;
+}
+
+.logo {
+  margin-bottom: 20px;
+}
+
+/* MENU */
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  margin: 8px 0;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.menu-item:hover {
+  background: rgba(255,255,255,0.2);
+  transform: translateX(5px);
+}
+
+/* SUBMENU */
+.submenu {
+  padding-left: 25px;
+  animation: slideDown 0.3s ease;
+}
+
+/* 🔥 ADD THIS FOR LINKS */
+.submenu a {
+  display: block;
+  margin: 6px 0;
+  text-decoration: none;
+  color: white;
+  transition: 0.3s;
+}
+
+.submenu a:hover {
+  color: yellow;
+}
+
+/* 🔥 ACTIVE LINK */
+.submenu a.active {
+  background: rgba(255,255,255,0.3);
+  padding: 5px;
+  border-radius: 5px;
+  color: #fff;
+}
+
+/* (old p tag untouched just in case) */
+.submenu p {
+  margin: 6px 0;
+  cursor: pointer;
+}
+
+.submenu p:hover {
+  color: yellow;
+}
+
+/* ANIMATION */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ✅ FIXED BOTTOM SECTION */
+.bottom-section {
+  margin-top: auto;
+  margin-bottom: 40px;
+}

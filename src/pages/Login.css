@@ -1,110 +1,149 @@
-/* Full Page Background */
-.login-page {
-  height: 100vh;
-  width: 100%;
-  background-size: cover;
-  background-position: center;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+/* PAGE LAYOUT */
+
+.login-container{
+display:flex;
+height:100vh;
+font-family:Arial, Helvetica, sans-serif;
 }
 
-/* Login Card */
-.form-container {
-  background: rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(10px);
-  padding: 40px;
-  width: 350px;
-  border-radius: 15px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
-  display: flex;
-  flex-direction: column;
+/* LEFT SIDE */
+
+.login-form-side{
+flex:1;
+display:flex;
+align-items:center;
+justify-content:center;
+background:#f5f7ff;
 }
 
-/* Title */
-.login-title {
-  text-align: center;
-  margin-bottom: 20px;
-  color: white;
-  font-size: 24px;
-  font-weight: bold;
+/* FORM BOX */
+
+.form-container{
+width:330px;
+padding:30px;
+background:white;
+border-radius:12px;
+
+box-shadow:
+0 0 15px rgba(91,108,255,0.5),
+0 0 30px rgba(91,108,255,0.3);
 }
 
-/* Inputs */
-.form-container input {
-  padding: 10px;
-  margin-bottom: 15px;
-  border: none;
-  border-radius: 8px;
-  outline: none;
+/* WELCOME HEADING */
+
+.welcome-heading{
+text-align:center;
+font-size:26px;
+margin-bottom:10px;
 }
 
-/* Password Field */
-.password-field {
-  position: relative;
-  width: 100%;
+.welcome-heading span{
+color:#5b6cff;
+font-weight:bold;
 }
 
-.password-field input {
-  width: 100%;
-  padding: 10px 40px 10px 10px;
-  border-radius: 8px;
-  border: none;
-  box-sizing: border-box;
+/* LOGIN TITLE */
+
+.login-title{
+text-align:center;
+margin-bottom:20px;
+color:#444;
 }
 
-.toggle-icon {
-  position: absolute;
-  right: 12px;
-  top: 40%;
-  transform: translateY(-50%);
-  cursor: pointer;
-  color: #555;
+/* INPUTS */
+
+.form-container input{
+width:100%;
+padding:10px;
+margin-bottom:12px;
+border-radius:6px;
+border:1px solid #ccc;
 }
 
-/* Remember & Forgot */
-.login-options {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 15px;
-  color: white;
-  font-size: 14px;
+/* PASSWORD FIELD */
+
+.password-field{
+position:relative;
 }
 
-.remember-me {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-.remember-me input {
-    width: 18px;
-    height: 18px;
-    cursor: pointer;
-    accent-color: #00c6ff;
-    transform: scale(1.3);
-}
-.forgot-link {
-  text-decoration: none;
-  color: blue;
+.password-field input{
+padding-right:10px;
 }
 
-.forgot-link:hover {
-  text-decoration: underline;
+/* EYE ICON */
+
+.toggle-icon{
+position:absolute;
+right:10px;
+top:50%;
+transform:translateY(-50%);
+cursor:pointer;
+color:#555;
 }
 
-/* Button */
-.form-container button {
-  padding: 10px;
-  border: none;
-  border-radius: 8px;
-  background: #00c6ff;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-  transition: 0.3s;
+/* OPTIONS */
+
+.login-options{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:15px;
+font-size:14px;
 }
 
-.form-container button:hover {
-  background: #0072ff;
+/* REMEMBER ME FIX */
+
+.remember-me{
+display:flex;
+align-items:center;
+gap:6px;
+white-space:nowrap;   /* text break avvakunda */
+}
+
+/* CHECKBOX SIZE FIX */
+
+.remember-me input{
+width:auto;
+margin:0;
+}
+
+/* BUTTON */
+
+.form-container button{
+width:100%;
+padding:10px;
+border:none;
+border-radius:6px;
+background:#5b6cff;
+color:white;
+cursor:pointer;
+}
+
+.form-container button:hover{
+box-shadow:0 0 10px #5b6cff;
+}
+
+/* REGISTER LINK */
+
+.register-link{
+text-align:center;
+margin-top:10px;
+}
+
+/* RIGHT IMAGE */
+
+.login-image{
+
+flex:1;
+
+height:100vh;
+
+background-size:cover;
+
+background-position:top;  /* bottom cut avuthundi */
+
+background-repeat:no-repeat;
+
+transform:scale(1.1);   /* zoom effect */
+
 }

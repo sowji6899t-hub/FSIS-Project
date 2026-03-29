@@ -1,34 +1,26 @@
 import React from "react";
-import { BiBluetooth } from "react-icons/bi";
 import { Link } from "react-router-dom";
+import logo from "../assets/logo.png";
+
 function Header() {
   return (
     <header style={styles.header}>
-      
       <div style={styles.headerRow}>
-        
-        {/* Left Side - Modern Unique Logo + Title */}
-        <div style={styles.topSection}>
-          <div style={styles.logoContainer}>
-            <img
-              src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png"
-              alt="FSIS Logo"
-              style={styles.logo}
-            />
-          </div>
 
-          <h1 style={styles.title}>FSIS</h1>
+        {/* Logo + Title */}
+        <div style={styles.topSection}>
+          <img src={logo} alt="FSIS Logo" style={styles.logo} />
+          <h1 style={styles.title}>FSIS Portal</h1>
         </div>
 
-        {/* Right Side - Navigation */}
+        {/* Navigation */}
         <nav style={styles.nav}>
           <Link to="/" style={styles.link}>Home</Link>
-          <Link to="/admin" style={styles.link}>Admin</Link>
-          <Link to="/faculty" style={styles.link}>Faculty</Link>
-          <Link to="/student" style={styles.link}>Student</Link>
+          <Link to="/about" style={styles.link}>About</Link>
+         <Link to="/Contact" style={styles.link}>Contact Us</Link> 
+          <Link to="/services" style={styles.link}>Services</Link>
           <Link to="/login" style={styles.loginButton}>Login</Link>
           <Link to="/register" style={styles.registerButton}>Register</Link>
-
         </nav>
 
       </div>
@@ -37,11 +29,16 @@ function Header() {
 }
 
 const styles = {
-header: {
-    background: "linear-gradient(to right, #2aea84, #00f2fe)",
+
+  /* Full Header Glow */
+  header: {
+    position: "sticky",
+    top: 0,
+    zIndex: 1000,
+    background: "linear-gradient(135deg,#667eea,#764ba2)",
     color: "white",
-    padding: "15px 40px",
-    boxShadow: "0 6px 15px rgba(0,0,0,0.3)"
+    padding: "8px 40px",
+    boxShadow: "0 0 20px #764ba2, 0 0 40px #667eea"
   },
 
   headerRow: {
@@ -53,61 +50,55 @@ header: {
   topSection: {
     display: "flex",
     alignItems: "center",
-    gap: "10px"
-  },
-
-  logoContainer: {
-    width: "65px",
-    height: "65px",
-    borderRadius: "18px",
-    background: "white",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    boxShadow: "0 6px 15px rgba(0,0,0,0.4)"
+    gap: "12px"
   },
 
   logo: {
-    width: "38px",
-    height: "38px"
+    width: "65px",
+    height: "65px",
+    borderRadius: "50%",
+    objectFit: "cover",
+    boxShadow: "0 0 15px white"
   },
 
   title: {
     margin: 0,
-    fontSize: "40px",
+    fontSize: "26px",
     fontWeight: "700",
-    letterSpacing: "2px"
+    letterSpacing: "1px"
   },
 
   nav: {
     display: "flex",
     alignItems: "center",
-    gap: "20px"
+    gap: "18px"
   },
 
   link: {
     color: "white",
     textDecoration: "none",
-    fontWeight: "500",
-    fontSize: "22px"
+    fontSize: "18px",
+    fontWeight: "500"
   },
-  loginButton: {
-  backgroundColor: "#00c6ff",
-  padding: "8px 16px",
-  borderRadius: "20px",
-  color: "white",
-  textDecoration: "none",
-  fontWeight: "600"
-},
 
-registerButton: {
-  backgroundColor: "#00c6ff",
-  padding: "8px 16px",
-  borderRadius: "20px",
-  color: "white",
-  textDecoration: "none",
-  fontWeight: "600"
-}
+  loginButton: {
+    backgroundColor: "#00c6ff",
+    padding: "6px 16px",
+    borderRadius: "20px",
+    color: "white",
+    textDecoration: "none",
+    fontWeight: "600"
+  },
+
+  registerButton: {
+    backgroundColor: "#ff4b2b",
+    padding: "6px 16px",
+    borderRadius: "20px",
+    color: "white",
+    textDecoration: "none",
+    fontWeight: "600"
+  }
+
 };
 
 export default Header;

@@ -1,44 +1,192 @@
-.home-container {
-  height: 100vh;
-  background-size: cover;
-  background-position: center;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+/* Page background */
+body{
+  margin:0;
+  font-family: Arial, Helvetica, sans-serif;
+  background:white;
 }
 
-/* Dark overlay for readability */
-.overlay {
-  
-  padding: 60px;
-  text-align: center;
-  border-radius: 15px;
-  color: white;
+/* Hero Section */
+.home-container{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:80px 10%;
+  min-height:90vh;
+
+  /* Background Image */
+  background-image:url("../assets/bg.jpg");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+
+  position:relative;
 }
 
-.home-title {
-  font-size: 42px;
-  margin-bottom: 10px;
+/* Overlay for text clarity */
+.home-container::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(255,255,255,0.75);
+  z-index:0;
 }
 
-.home-subtitle {
-  font-size: 20px;
-  margin-bottom: 20px;
+/* Content above overlay */
+.home-left,
+.home-right{
+  position:relative;
+  z-index:1;
 }
 
-/* Get Started Button */
-.get-started-btn {
-  display: inline-block;
-  padding: 12px 30px;
-  background: linear-gradient(to right, #4facfe, #00f2fe);
-  color: white;
-  text-decoration: none;
-  border-radius: 25px;
-  font-weight: 600;
-  transition: 0.3s ease;
+/* Left side text */
+.home-left{
+  width:50%;
 }
 
-.get-started-btn:hover {
-  transform: scale(1.05);
-  background: linear-gradient(to right, #00c6ff, #0072ff);
+/* Tagline */
+.tagline{
+  color:rgb(124, 190, 227);
+  font-weight:bold;
+  font-size:14px;
+}
+
+/* Main Heading */
+.home-left h1{
+  font-size:46px;
+  color:#222;
+  margin:15px 0;
+  line-height:1.2;
+}
+
+/* Highlight words */
+.highlight{
+  color:rgb(124, 190, 227);
+}
+
+/* Paragraph */
+.home-left p{
+  font-size:18px;
+  color:#555;
+  line-height:1.6;
+}
+
+/* Buttons container */
+.home-buttons{
+  margin-top:30px;
+}
+
+/* Login Button */
+.login-btn{
+  background:#ff6b6b;
+  color:white;
+  padding:12px 28px;
+  text-decoration:none;
+  border-radius:30px;
+  font-weight:bold;
+  margin-right:15px;
+  transition:0.3s;
+}
+
+.login-btn:hover{
+  background:#ff5252;
+}
+
+/* Register Button */
+.register-btn{
+  border:2px solid #ff6b6b;
+  color:#ff6b6b;
+  padding:12px 28px;
+  text-decoration:none;
+  border-radius:30px;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+.register-btn:hover{
+  background:#ff6b6b;
+  color:white;
+}
+
+/* Right side image */
+.home-right{
+  width:50%;
+  text-align:center;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.home-right img{
+  width:90%;
+  max-width:420px;
+  mix-blend-mode:multiply;
+}
+
+/* Benefits Section */
+.benefits-section{
+  background:white;
+  padding:60px 10%;
+  text-align:center;
+}
+
+.benefits-section h2{
+  font-size:30px;
+  margin-bottom:40px;
+  color:#333;
+}
+
+/* Cards container */
+.benefits{
+  display:flex;
+  justify-content:center;
+  gap:25px;
+  flex-wrap:wrap;
+}
+
+/* Benefit card */
+.benefit-card{
+  background:linear-gradient(to right, #a4f0de);
+  padding:25px;
+  width:240px;
+  border-radius:12px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.1);
+  transition:0.3s;
+}
+
+.benefit-card h3{
+  color:#333;
+  margin-bottom:10px;
+}
+
+.benefit-card p{
+  color:#666;
+  font-size:15px;
+}
+
+/* Hover effect */
+.benefit-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 6px 20px rgba(0,0,0,0.15);
+}
+
+/* Responsive */
+@media (max-width:900px){
+
+  .home-container{
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .home-left{
+    width:100%;
+    margin-bottom:40px;
+  }
+
+  .home-right{
+    width:100%;
+  }
+
 }
