@@ -1,10 +1,10 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import api from "../utils/api";
 
 const AddFaculty = () => {
   const [facultyList, setFacultyList] = useState([]);
   const [search, setSearch] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [editIndex, setEditIndex] = useState(null);
 
   const [faculty, setFaculty] = useState({
     name: "",
@@ -19,50 +19,56 @@ const AddFaculty = () => {
     setFaculty({ ...faculty, [e.target.name]: e.target.value });
   };
 
-  const handleAddFaculty = () => {
-    if (
-      !faculty.name ||
-      !faculty.email ||
-      !faculty.subject ||
-      !faculty.department ||
-      !faculty.password ||
-      !faculty.confirmPassword
-    ) {
-      alert("Please fill all fields");
+  useEffect(() => {
+    fetchFaculty();
+  }, []);
+
+  const fetchFaculty = async () => {
+    try {
+      const res = await api.get('/admin/users?role=faculty');
+      setFacultyList(res.data);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const handleAddFaculty = async () => {
+    if (!faculty.name || !faculty.email || !faculty.password || !faculty.confirmPassword) {
+      alert("Please fill necessary fields (name, email, password)");
       return;
     }
-
     if (faculty.password !== faculty.confirmPassword) {
       alert("Passwords do not match");
       return;
     }
 
-    if (editIndex !== null) {
-      const updated = [...facultyList];
-      updated[editIndex] = faculty;
-      setFacultyList(updated);
-      setEditIndex(null);
-    } else {
-      setFacultyList([...facultyList, faculty]);
+    try {
+      await api.post('/auth/register', {
+        name: faculty.name,
+        email: faculty.email,
+        password: faculty.password,
+        role: 'faculty',
+        department: faculty.department
+      });
+      alert("Faculty Added!");
+      fetchFaculty();
+      setFaculty({ name: "", email: "", subject: "", department: "", password: "", confirmPassword: "" });
+    } catch (err) {
+      alert(err.response?.data?.message || "Error adding faculty");
     }
-
-    setFaculty({
-      name: "",
-      email: "",
-      subject: "",
-      department: "",
-      password: "",
-      confirmPassword: "",
-    });
   };
 
-  const handleDelete = (index) => {
-    setFacultyList(facultyList.filter((_, i) => i !== index));
+  const handleDelete = async (id) => {
+    try {
+      await api.delete(`/admin/users/${id}`);
+      fetchFaculty();
+    } catch (err) {
+      alert("Error deleting faculty");
+    }
   };
 
-  const handleEdit = (index) => {
-    setFaculty(facultyList[index]);
-    setEditIndex(index);
+  const handleEdit = (id) => {
+    alert("Edit not implemented for API yet, please delete and re-add.");
   };
 
   const filtered = facultyList.filter((f) =>
@@ -88,10 +94,10 @@ const AddFaculty = () => {
 
       {/* FORM */}
       <div style={styles.formBox}>
-        <input name="name" placeholder="Name" value={faculty.name} onChange={handleChange} style={styles.input}/>
-        <input name="email" placeholder="Email" value={faculty.email} onChange={handleChange} style={styles.input}/>
-        <input name="subject" placeholder="Subject" value={faculty.subject} onChange={handleChange} style={styles.input}/>
-        <input name="department" placeholder="Department" value={faculty.department} onChange={handleChange} style={styles.input}/>
+        <input name="name" placeholder="Name" value={faculty.name} onChange={handleChange} style={styles.input} />
+        <input name="email" placeholder="Email" value={faculty.email} onChange={handleChange} style={styles.input} />
+        <input name="subject" placeholder="Subject" value={faculty.subject} onChange={handleChange} style={styles.input} />
+        <input name="department" placeholder="Department" value={faculty.department} onChange={handleChange} style={styles.input} />
 
         <input
           type={showPassword ? "text" : "password"}
@@ -119,23 +125,21 @@ const AddFaculty = () => {
         </div>
 
         <button onClick={handleAddFaculty} style={styles.button}>
-          {editIndex !== null ? "Update Faculty" : "Add Faculty"}
+          Add Faculty
         </button>
       </div>
 
-      {/* LIST */}
       <div style={styles.list}>
         {filtered.map((f, index) => (
           <div key={index} style={styles.card}>
             <div>
               <p><b>{f.name}</b></p>
               <p>{f.email}</p>
-              <p>{f.subject} | {f.department}</p>
+              <p>{f.department || 'No department'}</p>
             </div>
 
             <div style={styles.actions}>
-              <button onClick={() => handleEdit(index)}>✏️</button>
-              <button onClick={() => handleDelete(index)}>🗑</button>
+              <button onClick={() => handleDelete(f._id)}>🗑</button>
             </div>
           </div>
         ))}

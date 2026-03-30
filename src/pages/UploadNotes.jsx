@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import api from "../utils/api";
 
 const UploadNotes = () => {
   const [notes, setNotes] = useState([]);
@@ -6,23 +7,38 @@ const UploadNotes = () => {
   const [file, setFile] = useState(null);
   const [search, setSearch] = useState("");
 
-  const handleUpload = () => {
+  useEffect(() => {
+    fetchNotes();
+  }, []);
+
+  const fetchNotes = async () => {
+    try {
+      const res = await api.get('/faculty/notes');
+      setNotes(res.data);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const handleUpload = async () => {
     if (!title || !file) return alert("Enter title & upload file");
 
-    const newNote = {
-      title,
-      file,
-      time: new Date().toLocaleString()
-    };
-
-    setNotes([...notes, newNote]);
-    setTitle("");
-    setFile(null);
+    try {
+      await api.post('/faculty/notes', {
+        title,
+        fileUrl: file.name // mock file handling
+      });
+      alert('Note uploaded!');
+      fetchNotes();
+      setTitle("");
+      setFile(null);
+    } catch (err) {
+      alert("Error uploading note");
+    }
   };
 
   const handleDelete = (index) => {
-    const updated = notes.filter((_, i) => i !== index);
-    setNotes(updated);
+    alert("Delete not implemented in API yet");
   };
 
   const filteredNotes = notes.filter((n) =>
@@ -65,19 +81,11 @@ const UploadNotes = () => {
         <div key={i} style={styles.card}>
           <div>
             <div style={styles.title}>{n.title}</div>
-            <div style={styles.file}>📎 {n.file.name}</div>
-            <div style={styles.time}>{n.time}</div>
+            <div style={styles.file}>📎 {n.fileUrl}</div>
+            <div style={styles.time}>{new Date(n.createdAt).toLocaleString()}</div>
           </div>
 
           <div style={styles.actions}>
-            <a
-              href={URL.createObjectURL(n.file)}
-              download={n.file.name}
-              style={styles.download}
-            >
-              ⬇️
-            </a>
-
             <button
               onClick={() => handleDelete(i)}
               style={styles.delete}

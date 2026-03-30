@@ -1,0 +1,135 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 15px 40px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Left section */
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-decoration: none;
+}
+
+.header-logo {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 4px 10px rgba(91, 108, 255, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.header-left:hover .header-logo {
+  transform: rotate(-10deg) scale(1.05);
+}
+
+.header-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #5b6cff, #ff6200);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Center menu */
+.header-nav {
+  display: flex;
+  gap: 30px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.header-link {
+  color: #475569;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  position: relative;
+  transition: color 0.3s ease;
+  padding: 5px 0;
+}
+
+.header-link:hover {
+  color: #ff6200;
+}
+
+.header-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #5b6cff, #ff6200);
+  transition: width 0.3s ease;
+  border-radius: 2px;
+}
+
+.header-link:hover::after {
+  width: 100%;
+}
+
+/* Right section */
+.header-auth {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.header-login-btn {
+  color: #1e293b;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  transition: color 0.3s ease;
+  padding: 8px 12px;
+}
+
+.header-login-btn:hover {
+  color: #5b6cff;
+}
+
+.header-register-btn {
+  background: linear-gradient(135deg, #5b6cff, #ff6200);
+  padding: 10px 24px;
+  border-radius: 12px;
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 98, 0, 0.2);
+}
+
+.header-register-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 98, 0, 0.35);
+  color: white;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .header-nav {
+    display: none; /* Can implement mobile menu later */
+  }
+}

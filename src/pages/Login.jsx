@@ -13,29 +13,33 @@ function Login() {
 
   const navigate = useNavigate();
 
-  const handleLogin = () => {
+  const handleLogin = async () => {
+    try {
+      const response = await fetch("http://localhost:5000/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password })
+      });
 
-    const storedUser = JSON.parse(localStorage.getItem("user")); // 🔥 add chesanu
+      const data = await response.json();
 
-    if (!storedUser) {
-      alert("Please register first ❌");
-      return;
-    }
-
-    if (email === storedUser.email && password === storedUser.password) {
+      if (!response.ok) {
+        alert(data.message || "Invalid Email or Password ❌");
+        return;
+      }
 
       if (remember) {
-        localStorage.setItem("token", "dummy-token");
+        localStorage.setItem("token", data.token);
+        localStorage.setItem("user", JSON.stringify(data.user));
       } else {
-        sessionStorage.setItem("token", "dummy-token");
+        sessionStorage.setItem("token", data.token);
+        sessionStorage.setItem("user", JSON.stringify(data.user));
       }
 
       alert("Login Successful ✅");
-
       navigate("/dashboard");
-
-    } else {
-      alert("Invalid Email or Password ❌");
+    } catch (error) {
+      alert("Server error. Ensure backend is running.");
     }
   };
 

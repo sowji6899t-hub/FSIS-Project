@@ -16,10 +16,10 @@ function Footer() {
 
         {/* Project Description */}
         <p className="footer-description">
-          Faculty - Student Interaction System is a web-based application 
-          developed using the MERN Stack (MongoDB, Express.js, React.js, Node.js). 
-          It helps improve communication between faculty and students by providing 
-          features like assignment management, attendance tracking, announcements, 
+          Faculty - Student Interaction System is a web-based application
+          developed using the MERN Stack (MongoDB, Express.js, React.js, Node.js).
+          It helps improve communication between faculty and students by providing
+          features like assignment management, attendance tracking, announcements,
           and real-time chat.
         </p>
 

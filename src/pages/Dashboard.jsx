@@ -18,7 +18,7 @@ import CreateAnnouncements from "./CreateAnnouncements"
 import ViewStudents from "./ViewStudents";
 import Submissions from "./Submissions";
 import GiveMarks from "./GiveMarks";
-import  ReplyDoubts from "./ReplyDoubts";
+import ReplyDoubts from "./ReplyDoubts";
 
 import ViewNotes from "./ViewNotes";
 import DownloadMaterials from "./DownloadMaterials";
@@ -27,6 +27,19 @@ import AskDoubts from "./Askdoubts";
 import ViewAnnouncements from "./ViewAnnouncements";
 import CheckAttendance from "./CheckAttendance";
 
+import ProfileSettings from "./ProfileSettings";
+import ChangePassword from "./ChangePassword";
+import NotificationSettings from "./NotificationSettings";
+import PrivacySettings from "./PrivacySettings";
+
+import TaskManagement from "./TaskManagement";
+import SetDeadline from "./SetDeadline";
+import ViewPercentage from "./ViewPercentage";
+import MonthlyReport from "./MonthlyReport";
+
+import { StudentChat, GroupChat, DoubtChat } from "./ChatComponents";
+import { ExamNotifications, HolidayNotifications, Circulars, Updates } from "./AnnouncementComponents";
+import { AttendanceReport, AdmissionStatus, PerformanceReport, FacultyActivity } from "./ReportComponents";
 
 import {
   FaHome, FaBell, FaUserCircle,
@@ -43,6 +56,17 @@ function Dashboard() {
   const [showLogoutPopup, setShowLogoutPopup] = useState(false);
   const [notificationsOff, setNotificationsOff] = useState(false);
   const [selectedFeature, setSelectedFeature] = useState("");
+
+  const userStr = localStorage.getItem("user") || sessionStorage.getItem("user");
+  const user = userStr ? JSON.parse(userStr) : { role: "student" };
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    sessionStorage.removeItem("token");
+    sessionStorage.removeItem("user");
+    window.location.href = "/login";
+  };
 
   const getGreeting = () => {
     const hour = new Date().getHours();
@@ -200,10 +224,31 @@ function Dashboard() {
 
           <div className="top-icons">
             <FaBell className="icon" />
-            <FaUserCircle
-              className="icon"
-              onClick={() => setShowProfile(!showProfile)}
-            />
+            
+            <div className="profile-wrapper">
+              <FaUserCircle
+                className="icon"
+                onClick={() => setShowProfile(!showProfile)}
+              />
+              
+              {/* ✅ PROFILE DROPDOWN ADDED HERE */}
+              {showProfile && (
+                <div className="profile-dropdown">
+                  <p><strong>{user.name || "User"}</strong></p>
+                  <p>{user.email || "user@example.com"}</p>
+                  <button 
+                    className="signout-btn" 
+                    onClick={() => {
+                      setShowProfile(false);
+                      setShowLogoutPopup(true);
+                    }}
+                  >
+                    Sign Out
+                  </button>
+                </div>
+              )}
+            </div>
+            
           </div>
         </div>
 
@@ -230,21 +275,21 @@ function Dashboard() {
           <div className="module-content">
 
             {selectedFeature && (
-  <button
-    onClick={() => setSelectedFeature("")}
-    style={{
-      backgroundColor: "#3b82f6",
-      color: "white",
-      border: "none",
-      padding: "8px 16px",
-      borderRadius: "6px",
-      cursor: "pointer",
-      marginBottom: "10px"
-    }}
-  >
-     Back
-  </button>
-)}
+              <button
+                onClick={() => setSelectedFeature("")}
+                style={{
+                  backgroundColor: "#3b82f6",
+                  color: "white",
+                  border: "none",
+                  padding: "8px 16px",
+                  borderRadius: "6px",
+                  cursor: "pointer",
+                  marginBottom: "10px"
+                }}
+              >
+                Back
+              </button>
+            )}
 
             {/* ADMIN */}
             {activeMenu === "admin" && selectedFeature === "" &&
@@ -282,7 +327,7 @@ function Dashboard() {
                 { title: "Check Attendance", desc: "Check attendance" }
               ])
             }
-             {/* ASSIGNMENT */}
+            {/* ASSIGNMENT */}
             {activeMenu === "assignment" && selectedFeature === "" &&
               renderCards("Assignment Features", [
                 { title: "Task Management", desc: "Manage tasks" },
@@ -315,7 +360,7 @@ function Dashboard() {
             {activeMenu === "announcements" && selectedFeature === "" &&
               renderCards("Announcements", [
                 { title: "Exam Notifications", desc: "Exam updates" },
-                { title: "Holiday Notices", desc: "Holiday info" },
+                { title: "Holiday Notifications", desc: "Holiday info" },
                 { title: "Circulars", desc: "Official circulars" },
                 { title: "Updates", desc: "Department updates" }
               ])
@@ -324,7 +369,7 @@ function Dashboard() {
             {/* REPORTS */}
             {activeMenu === "reports" && selectedFeature === "" &&
               renderCards("Reports", [
-                { title: "Submission Status", desc: "Check submissions" },
+                { title: "Admission Status", desc: "Admission analytics" },
                 { title: "Performance", desc: "Student performance" },
                 { title: "Attendance Report", desc: "Attendance details" },
                 { title: "Faculty Activity", desc: "Faculty work" }
@@ -345,42 +390,77 @@ function Dashboard() {
             {/* FEATURE VIEW */}
             {selectedFeature === "Add / Remove Faculty" && <AddFaculty />}
             {selectedFeature === "Add / Remove Students" && <AddStudent />}
-{selectedFeature === "Assign Departments" && <AssignDepartments />}
-{selectedFeature === "Manage Subjects" && <ManageSubjects />}
-{selectedFeature === "View Reports" && <ViewReports />}
-{selectedFeature === "Monitor Activities" && <Activities />}
+            {selectedFeature === "Assign Departments" && <AssignDepartments />}
+            {selectedFeature === "Manage Subjects" && <ManageSubjects />}
+            {selectedFeature === "View Reports" && <ViewReports />}
+            {selectedFeature === "Monitor Activities" && <Activities />}
 
-{selectedFeature === "Upload Notes" && <UploadNotes />}
-{selectedFeature === "Post Assignment" && <PostAssignment />}
-{selectedFeature === "Create Announcement" && <CreateAnnouncements />}
-{selectedFeature === "View Students" && <ViewStudents />}
-{selectedFeature === "Check Submissions" && <Submissions />}
-{selectedFeature === "Give Marks" && <GiveMarks />}
-{selectedFeature === "Reply Doubts" && <ReplyDoubts />}
+            {selectedFeature === "Upload Notes" && <UploadNotes />}
+            {selectedFeature === "Post Assignment" && <PostAssignment />}
+            {selectedFeature === "Create Announcement" && <CreateAnnouncements />}
+            {selectedFeature === "View Students" && <ViewStudents />}
+            {selectedFeature === "Check Submissions" && <Submissions />}
+            {selectedFeature === "Give Marks" && <GiveMarks />}
+            {selectedFeature === "Reply Doubts" && <ReplyDoubts />}
 
-{selectedFeature === "View Notes" && <ViewNotes />}
-{selectedFeature === "Download Materials" && <DownloadMaterials />}
-{selectedFeature === "Submit Assignments" && <SubmitAssignment />}
-{selectedFeature === "Ask Doubts" && <AskDoubts />}
-{selectedFeature === "View Announcements" && <ViewAnnouncements />}
-{selectedFeature === "Check Attendance" && <CheckAttendance />}
+            {selectedFeature === "View Notes" && <ViewNotes />}
+            {selectedFeature === "Download Materials" && <DownloadMaterials />}
+            {selectedFeature === "Submit Assignments" && <SubmitAssignment />}
+            {selectedFeature === "Ask Doubts" && <AskDoubts />}
+            {selectedFeature === "View Announcements" && <ViewAnnouncements />}
+            {selectedFeature === "Check Attendance" && <CheckAttendance />}
+
+            {/* ASSIGNMENT PAGES */}
+            {selectedFeature === "Task Management" && <TaskManagement />}
+            {selectedFeature === "Upload Assignment" && <PostAssignment />}
+            {selectedFeature === "Set Deadline" && <SetDeadline />}
+            {selectedFeature === "Student Submission" && <SubmitAssignment />}
+            {selectedFeature === "Faculty Review" && <Submissions />}
+            {selectedFeature === "Marks Entry" && <GiveMarks />}
+
+            {/* ATTENDANCE PAGES */}
+            {selectedFeature === "View Percentage" && <ViewPercentage />}
+            {selectedFeature === "Monthly Report" && <MonthlyReport />}
+
+            {/* CHAT PAGES */}
+            {selectedFeature === "Student Chat" && <StudentChat />}
+            {selectedFeature === "Group Chat" && <GroupChat />}
+            {selectedFeature === "Doubt Chat" && <DoubtChat />}
+
+            {/* ANNOUNCEMENT PAGES */}
+            {selectedFeature === "Exam Notifications" && <ExamNotifications />}
+            {selectedFeature === "Holiday Notifications" && <HolidayNotifications />}
+            {selectedFeature === "Circulars" && <Circulars />}
+            {selectedFeature === "Updates" && <Updates />}
+
+            {/* REPORT PAGES */}
+            {selectedFeature === "Admission Status" && <AdmissionStatus />}
+            {selectedFeature === "Performance" && <PerformanceReport />}
+            {selectedFeature === "Attendance Report" && <AttendanceReport />}
+            {selectedFeature === "Faculty Activity" && <FacultyActivity />}
+
+            {/* SETTINGS PAGES */}
+            {selectedFeature === "Profile Settings" && <ProfileSettings />}
+            {selectedFeature === "Change Password" && <ChangePassword />}
+            {selectedFeature === "Notification Settings" && <NotificationSettings />}
+            {selectedFeature === "Privacy Settings" && <PrivacySettings />}
 
 
-            
-            {/* LOGOUT POPUP */}
-      {showLogoutPopup && (
-        <div className="logout-overlay">
-          <div className="logout-box">
-            <h3>Are you sure you want to logout?</h3>
 
-            <div className="logout-buttons">
-              <button className="yes-btn" onClick={() => setShowLogoutPopup(false)}>Yes</button>
-              <button className="no-btn" onClick={() => setShowLogoutPopup(false)}>No</button>
-            </div>
           </div>
-        </div>
-      )}
+        )}
 
+        {/* LOGOUT POPUP (GLOBAL MODAL) */}
+        {showLogoutPopup && (
+          <div className="logout-overlay">
+            <div className="logout-box">
+              <h3>Are you sure you want to log out?</h3>
+
+              <div className="logout-buttons">
+                <button className="yes-btn" onClick={handleLogout}>Yes</button>
+                <button className="no-btn" onClick={() => setShowLogoutPopup(false)}>No</button>
+              </div>
+            </div>
           </div>
         )}
 

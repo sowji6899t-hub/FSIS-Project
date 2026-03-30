@@ -1,21 +1,27 @@
 import React, { useState } from "react";
 
+import api from "../utils/api";
+
 const SubmitAssignment = () => {
   const [file, setFile] = useState(null);
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!file) {
       alert("Select file");
       return;
     }
 
-    alert("Assignment Submitted: " + file.name);
-
-    // reset
-    setFile(null);
-
-    // input reset (optional)
-    document.getElementById("fileInput").value = "";
+    try {
+      await api.post('/student/submissions', {
+        assignment: "000000000000000000000000", // mock assignment id since dropdown is not implemented
+        fileUrl: file.name
+      });
+      alert("Assignment Submitted: " + file.name);
+      setFile(null);
+      document.getElementById("fileInput").value = "";
+    } catch (err) {
+      alert("Error submitting assignment");
+    }
   };
 
   return (

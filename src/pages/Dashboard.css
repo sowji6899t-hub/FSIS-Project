@@ -2,7 +2,7 @@
 .dashboard-container {
   display: flex;
   min-height: 100vh;
-  background: linear-gradient(to right, #eef2ff, #e0e7ff);
+  background: cover;
   font-family: Arial;
   overflow-x: hidden;
 }
@@ -50,7 +50,7 @@
 
 .menu p:hover,
 .bottom-menu p:hover {
-  background: rgba(255,255,255,0.2);
+  background: rgba(255, 255, 255, 0.2);
   transform: translateX(5px);
 }
 
@@ -137,14 +137,15 @@
 .profile-dropdown {
   position: absolute;
   top: 45px;
-  right: 0;   /* 🔥 right side align */
-  
+  right: 0;
+  /* 🔥 right side align */
+
   width: 230px;
   background: white;
   border-radius: 12px;
   padding: 15px;
 
-  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
   animation: slideRight 0.2s ease-in-out;
   z-index: 999;
 }
@@ -180,11 +181,13 @@
     opacity: 0;
     transform: translateX(20px);
   }
+
   to {
     opacity: 1;
     transform: translateX(0);
   }
 }
+
 /* wrapper */
 .bell-wrapper {
   position: relative;
@@ -250,6 +253,7 @@
   transition: margin-left 0.3s ease;
   box-sizing: border-box;
 }
+
 .dashboard-container.active .dashboard-content {
   margin-left: 240px;
 
@@ -258,23 +262,23 @@
 /* 🚀 HERO SECTION */
 .hero-section {
   display: flex;
-  flex-direction: row; /* 🔥 normal flow (text left, image right) */
+  flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  background: white;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
   border-radius: 20px;
-  padding: 25px 30px;
+  padding: 30px 40px;
   margin-top: 10px;
   color: black;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  overflow: visible;
 }
 
 /* LEFT TEXT */
 .hero-text {
   flex: 1;
   text-align: left;
-  flex-direction: row;
-  justify-content: center;
-  padding-left: 100px;
 }
 
 .hero-text h2 {
@@ -282,20 +286,30 @@
   font-weight: 600;
   margin: 0;
 }
- .welcome-text {
-  margin-top: 5px;
- }
+
+.welcome-text {
+  margin-top: 8px;
+  color: #4e54c8;
+}
+
 /* RIGHT IMAGE */
-.hero-left {
+.hero-image {
   flex: 1;
   display: flex;
-  justify-content: flex-end; /* 🔥 image right ki push */
+  justify-content: flex-end;
+  align-items: center;
+  min-width: 250px;
 }
 
 .hero-img {
   width: 100%;
   max-width: 280px;
+  min-width: 200px;
+  height: auto;
+  display: block;
+  z-index: 5;
 }
+
 .stats-container {
   display: flex;
   gap: 20px;
@@ -309,7 +323,7 @@
   background: white;
   padding: 15px;
   border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
 
@@ -319,10 +333,11 @@
   padding: 25px;
   background: linear-gradient(135deg, #f0f4ff, #ffffff);
   border-radius: 15px;
-  box-shadow: 
+  box-shadow:
     0 0 10px rgba(66, 135, 245, 0.3),
     0 0 20px rgba(66, 135, 245, 0.2);
 }
+
 .feature-cards {
   display: grid !important;
   grid-template-columns: repeat(3, 1fr) !important;
@@ -357,7 +372,7 @@
   text-align: center;
   cursor: pointer;
   transition: 0.3s;
-  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
   min-height: 120px;
 }
 
@@ -376,7 +391,7 @@
 
 .feature-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 0 20px rgba(173,180,239,0.6);
+  box-shadow: 0 0 20px rgba(173, 180, 239, 0.6);
 }
 
 /* CONTENT SHIFT */
@@ -392,7 +407,7 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0,0,0,0.5);
+  background: rgba(0, 0, 0, 0.5);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -406,7 +421,7 @@
   border-radius: 15px;
   text-align: center;
   width: 300px;
-  box-shadow: 0 0 20px rgba(0,0,0,0.2);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
   animation: popup 0.3s ease;
 }
 
@@ -415,6 +430,7 @@
     transform: scale(0.8);
     opacity: 0;
   }
+
   to {
     transform: scale(1);
     opacity: 1;
@@ -452,6 +468,7 @@
 .no-btn:hover {
   background: #3e8e41;
 }
+
 /* 🔥 MY ACTIVITIES SEPARATE */
 .activities-card {
   background: white;
@@ -459,7 +476,7 @@
   padding: 15px;
   border-radius: 12px;
   width: 100%;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
 .activities-card ul {
@@ -478,6 +495,7 @@
   font-size: 12px;
   color: gray;
 }
+
 /* 📊 Graph Card */
 .card {
   background: white;
@@ -525,6 +543,7 @@
 .recharts-dot:hover {
   transform: scale(1.5);
 }
+
 .back-btn {
   margin-bottom: 15px;
   padding: 8px 15px;

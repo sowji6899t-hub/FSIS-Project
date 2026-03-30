@@ -29,7 +29,7 @@
   padding: 20px;
   background: white;
   border-radius: 15px;
-  box-shadow: 0 0 20px rgba(0,0,0,0.1);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
 }
 
 /* INPUTS */
@@ -51,8 +51,10 @@
 }
 
 /* BUTTON */
-.register-btn {   /* 🔥 name match chesanu JSX tho */
-  width: 100%;    /* ❌ 105% remove chesanu */
+.register-btn {
+  /* 🔥 name match chesanu JSX tho */
+  width: 100%;
+  /* ❌ 105% remove chesanu */
   padding: 12px;
   border: none;
   border-radius: 6px;
@@ -79,11 +81,10 @@
   flex: 1;
   height: 100vh;
   background-size: cover;
-  background-position: center; /* 🔥 top → center */
+  background-position: center;
+  /* 🔥 top → center */
   background-repeat: no-repeat;
 
-  /* ❌ zoom problem remove */
-  transform: scale(1.1); 
 }
 
 /* 🔥 RESPONSIVE */

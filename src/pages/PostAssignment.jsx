@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import api from "../utils/api";
 
 const PostAssignment = () => {
   const [list, setList] = useState([]);
@@ -8,31 +9,40 @@ const PostAssignment = () => {
   const [file, setFile] = useState(null);
   const [timeNow, setTimeNow] = useState(new Date());
 
-  // Live time
+  const fetchAssignments = async () => {
+    try {
+      const res = await api.get('/faculty/assignments');
+      setList(res.data);
+    } catch (err) {
+      console.error(err);
+    }
+  };
   useEffect(() => {
+    fetchAssignments();
     const timer = setInterval(() => {
       setTimeNow(new Date());
     }, 1000);
     return () => clearInterval(timer);
   }, []);
 
-  const handleAdd = () => {
+  const handleAdd = async () => {
     if (!task || !deadline) return alert("Enter title & deadline");
 
-    const newTask = {
-      title: task,
-      desc,
-      deadline: new Date(deadline),   // student submit last time
-      file,
-      postedTime: new Date()          // faculty posted time
-    };
-
-    setList([...list, newTask]);
-
-    setTask("");
-    setDesc("");
-    setDeadline("");
-    setFile(null);
+    try {
+      await api.post('/faculty/assignments', {
+        title: task,
+        description: desc,
+        deadline: new Date(deadline)
+      });
+      alert('Assignment posted!');
+      fetchAssignments();
+      setTask("");
+      setDesc("");
+      setDeadline("");
+      setFile(null);
+    } catch (err) {
+      alert("Error posting assignment");
+    }
   };
 
   // ⏳ Countdown
@@ -91,16 +101,16 @@ const PostAssignment = () => {
           <div key={i} style={styles.card}>
             <div>
               <div style={styles.title}>{a.title}</div>
-              <div style={styles.desc}>{a.desc}</div>
+              <div style={styles.desc}>{a.description}</div>
 
               {/* ✅ POSTED TIME */}
               <div style={styles.posted}>
-                📅 Posted: {a.postedTime.toLocaleString()}
+                📅 Posted: {new Date(a.createdAt).toLocaleString()}
               </div>
 
               {/* ✅ DEADLINE */}
               <div style={styles.deadline}>
-                ⏰ Submit Before: {a.deadline.toLocaleString()}
+                ⏰ Submit Before: {new Date(a.deadline).toLocaleString()}
               </div>
 
               {/* ⏳ COUNTDOWN */}
@@ -108,7 +118,7 @@ const PostAssignment = () => {
                 color: isExpired ? "red" : "green",
                 fontWeight: "600"
               }}>
-                {getTimeLeft(a.deadline)}
+                {getTimeLeft(new Date(a.deadline))}
               </div>
 
               {a.file && (

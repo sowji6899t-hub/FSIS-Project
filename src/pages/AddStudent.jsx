@@ -1,9 +1,9 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import api from "../utils/api";
 
 const AddStudent = () => {
   const [studentList, setStudentList] = useState([]);
   const [search, setSearch] = useState("");
-  const [editIndex, setEditIndex] = useState(null);
 
   const [student, setStudent] = useState({
     name: "",
@@ -20,49 +20,48 @@ const AddStudent = () => {
     setStudent({ ...student, [e.target.name]: e.target.value });
   };
 
-  const handleAddStudent = () => {
-    if (
-      !student.name ||
-      !student.email ||
-      !student.phone ||
-      !student.course ||
-      !student.year ||
-      !student.gender ||
-      !student.department ||
-      !student.address
-    ) {
-      alert("Please fill all fields");
+  useEffect(() => {
+    fetchStudents();
+  }, []);
+
+  const fetchStudents = async () => {
+    try {
+      const res = await api.get('/admin/users?role=student');
+      setStudentList(res.data);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const handleAddStudent = async () => {
+    if (!student.name || !student.email || !student.department) {
+      alert("Please fill name, email and department");
       return;
     }
 
-    if (editIndex !== null) {
-      const updatedList = [...studentList];
-      updatedList[editIndex] = student;
-      setStudentList(updatedList);
-      setEditIndex(null);
-    } else {
-      setStudentList([...studentList, student]);
+    try {
+      await api.post('/auth/register', {
+        name: student.name,
+        email: student.email,
+        password: "password123", // default password for testing
+        role: "student",
+        department: student.department
+      });
+      alert("Student Added! Default password is 'password123'");
+      fetchStudents();
+      setStudent({ name: "", email: "", phone: "", course: "", year: "", gender: "", department: "", address: "" });
+    } catch (err) {
+      alert(err.response?.data?.message || "Error adding student");
     }
-
-    setStudent({
-      name: "",
-      email: "",
-      phone: "",
-      course: "",
-      year: "",
-      gender: "",
-      department: "",
-      address: "",
-    });
   };
 
-  const handleDelete = (index) => {
-    setStudentList(studentList.filter((_, i) => i !== index));
-  };
-
-  const handleEdit = (index) => {
-    setStudent(studentList[index]);
-    setEditIndex(index);
+  const handleDelete = async (id) => {
+    try {
+      await api.delete(`/admin/users/${id}`);
+      fetchStudents();
+    } catch (err) {
+      alert("Error deleting student");
+    }
   };
 
   const filteredStudents = studentList.filter((s) =>
@@ -119,11 +118,10 @@ const AddStudent = () => {
         <textarea name="address" value={student.address} onChange={handleChange} style={styles.input} />
 
         <button onClick={handleAddStudent} style={styles.button}>
-          {editIndex !== null ? "Update Student" : "Add Student"}
+          Add Student
         </button>
       </div>
 
-      {/* LIST */}
       <div style={styles.list}>
         {filteredStudents.length === 0 ? (
           <p style={styles.empty}>No students found</p>
@@ -133,13 +131,11 @@ const AddStudent = () => {
               <div>
                 <p><b>{s.name}</b></p>
                 <p>{s.email}</p>
-                <p>{s.course} - {s.year}</p>
                 <p>{s.department}</p>
               </div>
 
               <div style={styles.actions}>
-                <button onClick={() => handleEdit(index)} style={styles.edit}>✏️</button>
-                <button onClick={() => handleDelete(index)} style={styles.delete}>🗑</button>
+                <button onClick={() => handleDelete(s._id)} style={styles.delete}>🗑</button>
               </div>
             </div>
           ))

@@ -101,18 +101,20 @@ copyright {
   font-size: 14px;
   color: #ccc;
 }
-.page-container{
-  min-height:100vh;
-  display:flex;
-  flex-direction:column;
+
+.page-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-.content{
-  flex:1;
-  display:flex;
-  justify-content:center;
-  align-items:center;
+.content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
+
 /* Page Layout */
 .module-page {
   padding: 30px;
@@ -141,19 +143,20 @@ copyright {
   cursor: pointer;
   transition: 0.3s;
 
-  box-shadow: 
-    0 0 10px rgba(66,135,245,0.3),
-    0 0 20px rgba(66,135,245,0.2);
+  box-shadow:
+    0 0 10px rgba(66, 135, 245, 0.3),
+    0 0 20px rgba(66, 135, 245, 0.2);
 }
 
 /* Hover Effect */
 .feature-card:hover {
   transform: translateY(-8px) scale(1.05);
 
-  box-shadow: 
-    0 0 20px rgba(66,135,245,0.5),
-    0 0 40px rgba(66,135,245,0.3);
+  box-shadow:
+    0 0 20px rgba(66, 135, 245, 0.5),
+    0 0 40px rgba(66, 135, 245, 0.3);
 }
+
 /* Settings List */
 .settings-list {
   margin-top: 20px;
@@ -169,7 +172,7 @@ copyright {
   font-weight: 500;
   transition: 0.3s;
 
-  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
 /* Hover Effect */
@@ -177,7 +180,7 @@ copyright {
   background: #dbeafe;
   transform: translateX(5px);
 
-  box-shadow: 
-    0 0 10px rgba(66,135,245,0.3),
-    0 0 20px rgba(66,135,245,0.2);
+  box-shadow:
+    0 0 10px rgba(66, 135, 245, 0.3),
+    0 0 20px rgba(66, 135, 245, 0.2);
 }
