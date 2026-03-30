@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
-import loginHero from "../assets/login-hero.jpg";
+import loginHero from "../assets/login-hero.avif";
 import "./Login.css";
 
 function Login() {

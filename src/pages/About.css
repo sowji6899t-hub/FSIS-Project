@@ -129,7 +129,7 @@
     transform: translateY(-15px);
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
     border-color: rgba(91, 108, 255, 0.5);
-    background: rgba(30, 41, 59, 0.8);
+    background: white;
 }
 
 .feature-card:hover::before {

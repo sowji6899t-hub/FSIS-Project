@@ -505,7 +505,8 @@ body {
 
 .choose-us-section .feature-card:hover {
   transform: translateY(-10px);
-  box-shadow: 0 15px 30px rgba(91, 108, 255, 0.15);
+  background-color: white !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
   border-color: #5b6cff;
 }
 

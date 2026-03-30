@@ -2,7 +2,7 @@
 .dashboard-container {
   display: flex;
   min-height: 100vh;
-  background: cover;
+  background-size: cover;
   font-family: Arial;
   overflow-x: hidden;
 }

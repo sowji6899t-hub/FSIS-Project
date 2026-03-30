@@ -3,7 +3,7 @@ import {
   PieChart, Pie, Cell, LineChart, Line, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer
 } from "recharts";
 import "./Dashboard.css";
-import heroImg from "../assets/dashboard-hero.png";
+import heroImg from "../assets/dashboard-hero.avif";
 
 import AddFaculty from "./AddFaculty";
 import AddStudent from "./AddStudent";
@@ -56,6 +56,7 @@ function Dashboard() {
   const [showLogoutPopup, setShowLogoutPopup] = useState(false);
   const [notificationsOff, setNotificationsOff] = useState(false);
   const [selectedFeature, setSelectedFeature] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
 
   const userStr = localStorage.getItem("user") || sessionStorage.getItem("user");
   const user = userStr ? JSON.parse(userStr) : { role: "student" };
@@ -104,7 +105,13 @@ function Dashboard() {
           <div
             className="feature-card"
             key={index}
-            onClick={() => setSelectedFeature(card.title)}
+            onClick={() => {
+              if (card.menu) {
+                setActiveMenu(card.menu);
+              }
+              setSelectedFeature(card.title);
+              setSearchQuery("");
+            }}
           >
             <h4>{card.title}</h4>
             <p>{card.desc}</p>
@@ -113,6 +120,64 @@ function Dashboard() {
       </div>
     </>
   );
+
+  const allFeatureCards = [
+    { menu: "admin", title: "Add / Remove Faculty", desc: "Manage faculty members" },
+    { menu: "admin", title: "Add / Remove Students", desc: "Manage student records" },
+    { menu: "admin", title: "Assign Departments", desc: "Allocate departments" },
+    { menu: "admin", title: "Manage Subjects", desc: "Control subjects list" },
+    { menu: "admin", title: "View Reports", desc: "Access system reports" },
+    { menu: "admin", title: "Monitor Activities", desc: "Track system usage" },
+
+    { menu: "faculty", title: "Upload Notes", desc: "Upload study materials" },
+    { menu: "faculty", title: "Post Assignment", desc: "Give assignments" },
+    { menu: "faculty", title: "Create Announcement", desc: "Post updates" },
+    { menu: "faculty", title: "View Students", desc: "Check students" },
+    { menu: "faculty", title: "Check Submissions", desc: "Review work" },
+    { menu: "faculty", title: "Give Marks", desc: "Assign marks" },
+    { menu: "faculty", title: "Reply Doubts", desc: "Clear doubts" },
+
+    { menu: "student", title: "View Notes", desc: "Access materials" },
+    { menu: "student", title: "Download Materials", desc: "Download files" },
+    { menu: "student", title: "Submit Assignments", desc: "Upload work" },
+    { menu: "student", title: "Ask Doubts", desc: "Ask questions" },
+    { menu: "student", title: "View Announcements", desc: "See updates" },
+    { menu: "student", title: "Check Attendance", desc: "Check attendance" },
+
+    { menu: "assignment", title: "Task Management", desc: "Manage tasks" },
+    { menu: "assignment", title: "Upload Assignment", desc: "Faculty upload" },
+    { menu: "assignment", title: "Set Deadline", desc: "Fix dates" },
+    { menu: "assignment", title: "Student Submission", desc: "Submit files" },
+    { menu: "assignment", title: "Faculty Review", desc: "Check submissions" },
+    { menu: "assignment", title: "Marks Entry", desc: "Enter marks" },
+
+    { menu: "attendance", title: "View Percentage", desc: "Check %" },
+    { menu: "attendance", title: "Monthly Report", desc: "View reports" },
+
+    { menu: "chat", title: "Student Chat", desc: "Chat with faculty" },
+    { menu: "chat", title: "Group Chat", desc: "Group discussion" },
+    { menu: "chat", title: "Doubt Chat", desc: "Clarify doubts" },
+
+    { menu: "announcements", title: "Exam Notifications", desc: "Exam updates" },
+    { menu: "announcements", title: "Holiday Notifications", desc: "Holiday info" },
+    { menu: "announcements", title: "Circulars", desc: "Official circulars" },
+    { menu: "announcements", title: "Updates", desc: "Department updates" },
+
+    { menu: "reports", title: "Admission Status", desc: "Admission analytics" },
+    { menu: "reports", title: "Performance", desc: "Student performance" },
+    { menu: "reports", title: "Attendance Report", desc: "Attendance details" },
+    { menu: "reports", title: "Faculty Activity", desc: "Faculty work" },
+
+    { menu: "settings", title: "Profile Settings", desc: "Update profile" },
+    { menu: "settings", title: "Change Password", desc: "Update password" },
+    { menu: "settings", title: "Notification Settings", desc: "Manage alerts" },
+    { menu: "settings", title: "Privacy Settings", desc: "Control privacy" },
+  ];
+
+  const filteredCards = searchQuery
+    ? allFeatureCards.filter(c => c.title.toLowerCase().includes(searchQuery.toLowerCase()) || c.desc.toLowerCase().includes(searchQuery.toLowerCase()))
+    : [];
+
 
   const renderPieCharts = () => (
     <div className="stats-container">
@@ -219,25 +284,31 @@ function Dashboard() {
               }}
             />
             <span className="dashboard-text">Dashboard</span>
-            <input type="text" placeholder="Search..." className="search-bar" />
+            <input
+              type="text"
+              placeholder="Search features..."
+              className="search-bar"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
           </div>
 
           <div className="top-icons">
             <FaBell className="icon" />
-            
+
             <div className="profile-wrapper">
               <FaUserCircle
                 className="icon"
                 onClick={() => setShowProfile(!showProfile)}
               />
-              
+
               {/* ✅ PROFILE DROPDOWN ADDED HERE */}
               {showProfile && (
                 <div className="profile-dropdown">
                   <p><strong>{user.name || "User"}</strong></p>
                   <p>{user.email || "user@example.com"}</p>
-                  <button 
-                    className="signout-btn" 
+                  <button
+                    className="signout-btn"
                     onClick={() => {
                       setShowProfile(false);
                       setShowLogoutPopup(true);
@@ -248,12 +319,12 @@ function Dashboard() {
                 </div>
               )}
             </div>
-            
+
           </div>
         </div>
 
         {/* ✅ HERO SECTION FIXED */}
-        {activeMenu === "" && (
+        {activeMenu === "" && searchQuery === "" && (
           <>
             <div className="hero-section">
               <div className="hero-text">
@@ -271,8 +342,10 @@ function Dashboard() {
         )}
 
         {/* MODULE CONTENT */}
-        {activeMenu !== "" && (
+        {(activeMenu !== "" || searchQuery !== "") && (
           <div className="module-content">
+
+            {searchQuery !== "" && selectedFeature === "" && renderCards("Search Results", filteredCards)}
 
             {selectedFeature && (
               <button
@@ -292,7 +365,7 @@ function Dashboard() {
             )}
 
             {/* ADMIN */}
-            {activeMenu === "admin" && selectedFeature === "" &&
+            {!searchQuery && activeMenu === "admin" && selectedFeature === "" &&
               renderCards("Admin Features", [
                 { title: "Add / Remove Faculty", desc: "Manage faculty members" },
                 { title: "Add / Remove Students", desc: "Manage student records" },
@@ -304,7 +377,7 @@ function Dashboard() {
             }
 
             {/* FACULTY */}
-            {activeMenu === "faculty" && selectedFeature === "" &&
+            {!searchQuery && activeMenu === "faculty" && selectedFeature === "" &&
               renderCards("Faculty Features", [
                 { title: "Upload Notes", desc: "Upload study materials" },
                 { title: "Post Assignment", desc: "Give assignments" },
@@ -317,7 +390,7 @@ function Dashboard() {
             }
 
             {/* STUDENT */}
-            {activeMenu === "student" && selectedFeature === "" &&
+            {!searchQuery && activeMenu === "student" && selectedFeature === "" &&
               renderCards("Student Features", [
                 { title: "View Notes", desc: "Access materials" },
                 { title: "Download Materials", desc: "Download files" },
@@ -328,7 +401,7 @@ function Dashboard() {
               ])
             }
             {/* ASSIGNMENT */}
-            {activeMenu === "assignment" && selectedFeature === "" &&
+            {!searchQuery && activeMenu === "assignment" && selectedFeature === "" &&
               renderCards("Assignment Features", [
                 { title: "Task Management", desc: "Manage tasks" },
                 { title: "Upload Assignment", desc: "Faculty upload" },
@@ -340,7 +413,7 @@ function Dashboard() {
             }
 
             {/* ATTENDANCE */}
-            {activeMenu === "attendance" && selectedFeature === "" &&
+            {!searchQuery && activeMenu === "attendance" && selectedFeature === "" &&
               renderCards("Attendance Features", [
                 { title: "View Percentage", desc: "Check %" },
                 { title: "Monthly Report", desc: "View reports" }
@@ -348,7 +421,7 @@ function Dashboard() {
             }
 
             {/* CHAT */}
-            {activeMenu === "chat" && selectedFeature === "" &&
+            {!searchQuery && activeMenu === "chat" && selectedFeature === "" &&
               renderCards("Chat Features", [
                 { title: "Student Chat", desc: "Chat with faculty" },
                 { title: "Group Chat", desc: "Group discussion" },
@@ -357,7 +430,7 @@ function Dashboard() {
             }
 
             {/* ANNOUNCEMENTS */}
-            {activeMenu === "announcements" && selectedFeature === "" &&
+            {!searchQuery && activeMenu === "announcements" && selectedFeature === "" &&
               renderCards("Announcements", [
                 { title: "Exam Notifications", desc: "Exam updates" },
                 { title: "Holiday Notifications", desc: "Holiday info" },
@@ -367,7 +440,7 @@ function Dashboard() {
             }
 
             {/* REPORTS */}
-            {activeMenu === "reports" && selectedFeature === "" &&
+            {!searchQuery && activeMenu === "reports" && selectedFeature === "" &&
               renderCards("Reports", [
                 { title: "Admission Status", desc: "Admission analytics" },
                 { title: "Performance", desc: "Student performance" },
@@ -378,7 +451,7 @@ function Dashboard() {
 
 
             {/* SETTINGS FEATURES ✅ */}
-            {activeMenu === "settings" && selectedFeature === "" &&
+            {!searchQuery && activeMenu === "settings" && selectedFeature === "" &&
               renderCards("Settings Features", [
                 { title: "Profile Settings", desc: "Update profile" },
                 { title: "Change Password", desc: "Update password" },

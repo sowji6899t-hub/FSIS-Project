@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import heroImg from "../assets/hero.png";
+import heroImg from "../assets/hero.avif";
 import bg from "../assets/bg.jpg";
 import "./Home.css";
 
