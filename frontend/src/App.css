@@ -1,0 +1,95 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+
+
+.page {
+  padding: 40px;
+  text-align: center;
+}
+
+
+.page-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Page Layout */
+.module-page {
+  padding: 30px;
+}
+
+/* Heading */
+.module-page h2 {
+  margin-bottom: 20px;
+  color: #1e3c72;
+}
+
+/* Cards Grid */
+.feature-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* Card Style */
+.feature-card {
+  background: linear-gradient(135deg, #e0e7ff, #ffffff);
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+
+  box-shadow:
+    0 0 10px rgba(66, 135, 245, 0.3),
+    0 0 20px rgba(66, 135, 245, 0.2);
+}
+
+/* Hover Effect */
+.feature-card:hover {
+  transform: translateY(-8px) scale(1.05);
+
+  box-shadow:
+    0 0 20px rgba(66, 135, 245, 0.5),
+    0 0 40px rgba(66, 135, 245, 0.3);
+}
+
+/* Settings List */
+.settings-list {
+  margin-top: 20px;
+}
+
+/* Each Item */
+.setting-item {
+  padding: 15px;
+  margin: 12px 0;
+  background: linear-gradient(135deg, #f1f5ff, #ffffff);
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s;
+
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Hover Effect */
+.setting-item:hover {
+  background: #dbeafe;
+  transform: translateX(5px);
+
+  box-shadow:
+    0 0 10px rgba(66, 135, 245, 0.3),
+    0 0 20px rgba(66, 135, 245, 0.2);
+}
