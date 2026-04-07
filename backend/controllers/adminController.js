@@ -95,7 +95,7 @@ export const addFaculty = async (req, res) => {
     await newUser.save();
 
     // Send Email
-    const setupUrl = `http://localhost:5173/setup-account?token=${token}&email=${email}`;
+    const setupUrl = `${process.env.FRONTEND_URL || 'http://localhost:5173'}/setup-account?token=${token}&email=${encodeURIComponent(email)}`;
     await sendEmail({
       email: newUser.email,
       subject: 'Account Creation - FSIS',
@@ -103,9 +103,9 @@ export const addFaculty = async (req, res) => {
         <h2>Welcome to FSIS!</h2>
         <p>Hello ${name}, an admin has created a faculty account for you.</p>
         <p>Please click the link below to set up your password and activate your account:</p>
-        <a href="${setupUrl}" target="_blank">Create Account</a>
+        <a href="${setupUrl}" target="_blank">Create Account Password</a>
         <br/><br/>
-        <p><i>If clicking the link does not work (Gmail often blocks local development links), please <strong>copy and paste</strong> the following URL directly into your browser's address bar:</i></p>
+        <p><i>If clicking the link does not work, please <strong>copy and paste</strong> the following URL directly into your browser's address bar:</i></p>
         <p style="background: #f4f4f4; padding: 10px; word-break: break-all;">${setupUrl}</p>
         <p>This link is valid for 24 hours.</p>
       `

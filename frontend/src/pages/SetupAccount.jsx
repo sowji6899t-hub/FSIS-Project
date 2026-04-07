@@ -46,19 +46,13 @@ const SetupAccount = () => {
   return (
     <div style={styles.container}>
       <div style={styles.card}>
-        <h2 style={styles.heading}>Setup Your Account</h2>
-        <p style={styles.text}>Welcome! Please set a password for your new account.</p>
+        <h2 style={styles.heading}>Welcome to FSIS Portal</h2>
 
         {error && <div style={styles.error}>{error}</div>}
         {success && <div style={styles.success}>{success}</div>}
 
         <form onSubmit={handleSetup} style={styles.form}>
-          <input
-            type="email"
-            value={email || ""}
-            disabled
-            style={{ ...styles.input, backgroundColor: "#e9ecef", cursor: "not-allowed" }}
-          />
+
           <input
             type="password"
             placeholder="Set New Password"
