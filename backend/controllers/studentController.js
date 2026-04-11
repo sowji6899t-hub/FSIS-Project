@@ -32,27 +32,20 @@ import Notification from '../models/Notification.js';
 export const getNotifications = async (req, res) => {
   try {
     const student = await User.findById(req.user.id);
-    const notifications = await Notification.find({
-      targetAudience: { $in: ['all', 'students'] },
-      $and: [
-        {
-          $or: [
-            { course: { $exists: false } },
-            { course: null },
-            { course: "" },
-            { course: student.department } // Students often have their "Course" stored in the department field in this DB schema
-          ]
-        },
-        {
-          $or: [
-            { department: { $exists: false } },
-            { department: null },
-            { department: "" },
-            { department: student.department }
-          ]
-        }
-      ]
-    }).sort({ createdAt: -1 });
+      const notifications = await Notification.find({
+        targetAudience: { $in: ['all', 'students'] },
+        $or: [
+          // Match notifications where department/course is empty/missing
+          { department: { $in: [null, "", undefined] } },
+          { course: { $in: [null, "", undefined] } },
+          // OR match notifications where department/course/year exactly matches student's
+          { department: student?.department || "" },
+          { year: student?.year || "" },
+          { year: { $in: [null, "", undefined] } },
+          { course: student?.course || "" },
+          { course: student?.department || "" } // legacy fallback
+        ]
+      }).sort({ createdAt: -1 });
     
     res.status(200).json(notifications);
   } catch (err) { 

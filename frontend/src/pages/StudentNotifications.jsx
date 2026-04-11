@@ -70,7 +70,7 @@ const StudentNotifications = () => {
     if (activeTab === 'Important') return type === 'important' || type === 'alert' || type === 'security alert';
     if (activeTab === 'Exams') return type === 'exams' || type === 'exam';
     if (activeTab === 'Announcement') return type === 'announcement';
-    if (activeTab === 'Faculty') return type === 'faculty';
+    if (activeTab === 'Faculty') return type === 'faculty' || type === 'announcement';
     return n.type === activeTab;
   });
 

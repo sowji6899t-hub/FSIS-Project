@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { FaBullhorn, FaSearch, FaExclamationTriangle, FaBell, FaThumbtack, FaTrash, FaEdit, FaCheckCircle, FaCalendarAlt } from "react-icons/fa";
+import api from "../utils/api";
 import './PremiumModules.css';
 
 const CreateAnnouncements = () => {
@@ -9,30 +10,81 @@ const CreateAnnouncements = () => {
   const [editIndex, setEditIndex] = useState(null);
   const [search, setSearch] = useState("");
   const [popup, setPopup] = useState("");
+  const [departments, setDepartments] = useState([]);
+  const [targetDept, setTargetDept] = useState("All Departments");
+  const [targetYear, setTargetYear] = useState("All Years");
+  const [showForm, setShowForm] = useState(false);
 
-  const handleAdd = () => {
+  useEffect(() => {
+    const fetchDepts = async () => {
+      try {
+        const res = await api.get('/academic/departments');
+        setDepartments(res.data);
+      } catch (err) {
+        console.error("Failed to fetch departments", err);
+      }
+    };
+    fetchDepts();
+    fetchAnnouncements();
+  }, []);
+
+  const fetchAnnouncements = async () => {
+    try {
+      const res = await api.get('/faculty/announcements');
+      // Convert backend structure to the one used by the frontend
+      const mapped = res.data.map(ann => ({
+        id: ann._id,
+        text: ann.content,
+        priority: ann.priority || 'normal', // The backend Announcement model might not have priority, but we used it in the controller
+        time: ann.createdAt,
+        pinned: false // Local UI state
+      }));
+      setList(mapped);
+    } catch (err) {
+      console.error("Failed to fetch announcements", err);
+    }
+  };
+
+  const handleAdd = async () => {
     if (!msg.trim()) return;
 
-    const newItem = {
-      text: msg,
-      priority,
-      time: new Date(),
-      pinned: false
-    };
+    try {
+      if (editIndex !== null) {
+        const updated = [...list];
+        updated[editIndex].text = msg;
+        updated[editIndex].priority = priority;
+        setList(updated);
+        setEditIndex(null);
+        setPopup("Announcement updated");
+      } else {
+        // Send to backend to trigger Student Notification
+        await api.post('/faculty/announcements', {
+          title: priority === 'urgent' ? 'Urgent Update' : 'New Announcement',
+          content: msg,
+          priority,
+          department: targetDept === "All Departments" ? "" : targetDept,
+          year: targetYear === "All Years" ? "" : targetYear
+        });
 
-    if (editIndex !== null) {
-      const updated = [...list];
-      updated[editIndex] = newItem;
-      setList(updated);
-      setEditIndex(null);
-      setPopup("Announcement updated");
-    } else {
-      setList([newItem, ...list]);
-      setPopup("Announcement posted successfully!");
+        // Add locally to update UI instantly
+        const newItem = {
+          text: msg,
+          priority,
+          time: new Date(),
+          pinned: false
+        };
+        setList([newItem, ...list]);
+        setPopup("Announcement posted successfully!");
+      }
+
+      setMsg("");
+      setPriority("normal");
+      setShowForm(false);
+    } catch (err) {
+      console.error(err);
+      const errorMsg = err.response?.data?.message || "Error posting announcement to the server.";
+      alert(errorMsg);
     }
-
-    setMsg("");
-    setPriority("normal");
   };
 
   // 🔔 Auto popup close
@@ -51,6 +103,7 @@ const CreateAnnouncements = () => {
     setMsg(list[index].text);
     setPriority(list[index].priority);
     setEditIndex(index);
+    setShowForm(true);
   };
 
   const togglePin = (index) => {
@@ -79,20 +132,32 @@ const CreateAnnouncements = () => {
 
   return (
     <div className="premium-wrapper fade-in" style={{ maxWidth: '900px' }}>
-      <div className="premium-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '15px' }}>
-        <h2><FaBullhorn style={{ color: '#4f46e5' }} /> Blast Announcements</h2>
-
-        <div className="search-container" style={{ width: '100%', maxWidth: '300px' }}>
-          <FaSearch className="search-icon" />
-          <input
-            type="text"
-            placeholder="Search announcements..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="search-bar"
-          />
-        </div>
+      <div className="premium-header" style={{ marginBottom: '10px' }}>
+        <h2><FaBullhorn style={{ color: '#4f46e5' }} /> Announcements</h2>
       </div>
+
+      {!showForm && (
+        <div style={{ display: 'flex', gap: '15px', alignItems: 'center', marginBottom: '25px' }}>
+          <div className="search-container" style={{ flex: 1, margin: 0, position: 'relative' }}>
+            <FaSearch className="search-icon" />
+            <input
+              type="text"
+              placeholder="Search active broadcasts..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="search-bar"
+              style={{ width: '100%' }}
+            />
+          </div>
+          <button 
+            onClick={() => setShowForm(true)}
+            className="premium-btn"
+            style={{ padding: '12px 25px', borderRadius: '12px', whiteSpace: 'nowrap' }}
+          >
+            <FaBullhorn /> Post Announcement
+          </button>
+        </div>
+      )}
 
       {/* 🔔 POPUP */}
       {popup && (
@@ -105,75 +170,105 @@ const CreateAnnouncements = () => {
         </div>
       )}
 
-      {/* 📊 STATS */}
-      <div style={{ display: 'flex', gap: '15px', marginBottom: '25px', flexWrap: 'wrap' }}>
-        <div className="premium-glass-card" style={{ flex: 1, padding: '15px', textAlign: 'center', minWidth: '120px' }}>
-          <div style={{ fontSize: '24px', fontWeight: 'bold', color: '#4f46e5' }}>{total}</div>
-          <div style={{ fontSize: '13px', color: '#64748b', fontWeight: '600', textTransform: 'uppercase' }}>Total Active</div>
-        </div>
-        <div className="premium-glass-card" style={{ flex: 1, padding: '15px', textAlign: 'center', minWidth: '120px' }}>
-          <div style={{ fontSize: '24px', fontWeight: 'bold', color: '#ef4444' }}>{urgent}</div>
-          <div style={{ fontSize: '13px', color: '#64748b', fontWeight: '600', textTransform: 'uppercase' }}>Urgent</div>
-        </div>
-        <div className="premium-glass-card" style={{ flex: 1, padding: '15px', textAlign: 'center', minWidth: '120px' }}>
-          <div style={{ fontSize: '24px', fontWeight: 'bold', color: '#f59e0b' }}>{pinned}</div>
-          <div style={{ fontSize: '13px', color: '#64748b', fontWeight: '600', textTransform: 'uppercase' }}>Pinned</div>
-        </div>
-      </div>
 
-      {/* INPUT EDITOR */}
-      <div className="premium-glass-card" style={{ marginBottom: "35px" }}>
-        <h3 style={{ margin: '0 0 15px', color: '#1e293b', fontSize: '18px' }}>{editIndex !== null ? 'Edit Announcement' : 'Compose Message'}</h3>
 
-        <textarea
-          value={msg}
-          onChange={(e) => setMsg(e.target.value)}
-          placeholder="Type your announcement here..."
-          className="premium-input"
-          style={{ minHeight: '120px', resize: 'vertical', width: '100%', marginBottom: '15px' }}
-        />
-
-        <div style={{ display: 'flex', gap: '15px', alignItems: 'center', flexWrap: 'wrap' }}>
-          <div style={{ flex: 1, minWidth: '200px' }}>
-            <select
-              value={priority}
-              onChange={(e) => setPriority(e.target.value)}
-              className="premium-input"
-              style={{ margin: 0, fontWeight: 'bold', color: priority === 'urgent' ? '#ef4444' : '#3b82f6' }}
+      {/* INPUT EDITOR (Form View) */}
+      {showForm && (
+        <div className="premium-glass-card" style={{ marginBottom: "35px", animation: 'fadeIn 0.3s ease-out' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+            <h3 style={{ margin: 0, color: '#1e293b', fontSize: '18px' }}>
+              {editIndex !== null ? 'Edit Announcement' : 'Compose Message'}
+            </h3>
+            <button 
+              onClick={() => { setShowForm(false); setEditIndex(null); setMsg(""); }}
+              style={{ background: '#f1f5f9', color: '#475569', border: 'none', padding: '8px 15px', borderRadius: '8px', cursor: 'pointer', fontWeight: '600' }}
             >
-              <option value="normal">🔵 Normal Priority</option>
-              <option value="urgent">🔴 Urgent / High Priority</option>
-            </select>
-          </div>
-          <button
-            onClick={handleAdd}
-            disabled={!msg.trim()}
-            className="premium-btn"
-            style={{
-              padding: '12px 30px',
-              opacity: !msg.trim() ? 0.6 : 1,
-              background: editIndex !== null ? 'linear-gradient(135deg, #10b981, #059669)' : 'linear-gradient(135deg, #4f46e5, #3b82f6)'
-            }}
-          >
-            {editIndex !== null ? <><FaEdit /> Update Post</> : <><FaBullhorn /> Publish Now</>}
-          </button>
-
-          {editIndex !== null && (
-            <button
-              onClick={() => { setEditIndex(null); setMsg(""); setPriority("normal"); }}
-              className="premium-btn"
-              style={{ background: '#f1f5f9', color: '#475569', border: '1px solid #cbd5e1', boxShadow: 'none' }}
-            >
-              Cancel Edit
+              Back to List
             </button>
-          )}
+          </div>
+
+          {/* 🎯 TARGETING CONTROLS */}
+          <div style={{ display: 'flex', gap: '15px', marginBottom: '20px', flexWrap: 'wrap' }}>
+            <div style={{ flex: 1, minWidth: '200px' }}>
+              <label style={{ display: 'block', fontSize: '12px', fontWeight: 'bold', color: '#64748b', marginBottom: '8px', textTransform: 'uppercase' }}>Target Department</label>
+              <select
+                value={targetDept}
+                onChange={(e) => {
+                  setTargetDept(e.target.value);
+                  setTargetYear("All Years"); // Reset year when department changes
+                }}
+                className="premium-input"
+                style={{ margin: 0 }}
+              >
+                <option>All Departments</option>
+                {departments.map((d, i) => (
+                  <option key={i} value={d.department}>{d.department}</option>
+                ))}
+              </select>
+            </div>
+            <div style={{ flex: 1, minWidth: '200px' }}>
+              <label style={{ display: 'block', fontSize: '12px', fontWeight: 'bold', color: '#64748b', marginBottom: '8px', textTransform: 'uppercase' }}>Target Year</label>
+              <select
+                value={targetYear}
+                onChange={(e) => setTargetYear(e.target.value)}
+                className="premium-input"
+                style={{ margin: 0 }}
+              >
+                <option>All Years</option>
+                <option value="1">1st Year</option>
+                <option value="2">2nd Year</option>
+                {targetDept !== "MCA" && (
+                  <>
+                    <option value="3">3rd Year</option>
+                    <option value="4">4th Year</option>
+                  </>
+                )}
+              </select>
+            </div>
+          </div>
+
+          <textarea
+            value={msg}
+            onChange={(e) => setMsg(e.target.value)}
+            placeholder="Type your announcement here..."
+            className="premium-input"
+            style={{ minHeight: '120px', resize: 'vertical', width: '100%', marginBottom: '15px' }}
+          />
+
+          <div style={{ display: 'flex', gap: '15px', alignItems: 'center', flexWrap: 'wrap' }}>
+            <div style={{ flex: 1, minWidth: '200px' }}>
+              <select
+                value={priority}
+                onChange={(e) => setPriority(e.target.value)}
+                className="premium-input"
+                style={{ margin: 0, fontWeight: 'bold', color: priority === 'urgent' ? '#ef4444' : '#3b82f6' }}
+              >
+                <option value="normal">🔵 Normal Priority</option>
+                <option value="urgent">🔴 Urgent / High Priority</option>
+              </select>
+            </div>
+            <button
+              onClick={handleAdd}
+              disabled={!msg.trim()}
+              className="premium-btn"
+              style={{
+                padding: '12px 30px',
+                opacity: !msg.trim() ? 0.6 : 1,
+                background: editIndex !== null ? 'linear-gradient(135deg, #10b981, #059669)' : 'linear-gradient(135deg, #4f46e5, #3b82f6)'
+              }}
+            >
+              {editIndex !== null ? <><FaEdit /> Update Post</> : <><FaBullhorn /> Publish Now</>}
+            </button>
+          </div>
         </div>
-      </div>
+      )}
 
-      <h3 style={{ fontSize: '20px', fontWeight: 'bold', color: '#1e293b', marginBottom: '20px' }}>Active Broadcasts</h3>
+      {!showForm && (
+        <>
+          <h3 style={{ fontSize: '20px', fontWeight: 'bold', color: '#1e293b', marginBottom: '20px' }}>Active Broadcasts</h3>
 
-      {/* LIST */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
+          {/* LIST */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
         {sorted.length === 0 ? (
           <div style={{ padding: '40px', textAlign: 'center', background: '#f8fafc', borderRadius: '12px', color: '#94a3b8', border: '2px dashed #e2e8f0' }}>
             <FaBell style={{ fontSize: '40px', marginBottom: '10px', opacity: 0.3 }} />
@@ -247,7 +342,9 @@ const CreateAnnouncements = () => {
             );
           })
         )}
-      </div>
+          </div>
+      </>
+    )}
     </div>
   );
 };

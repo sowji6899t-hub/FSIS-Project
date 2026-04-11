@@ -15,6 +15,7 @@ const notificationSchema = new mongoose.Schema({
   },
   course: { type: String },
   department: { type: String },
+  year: { type: String },
   targetType: { type: String, enum: ['all', 'single'], default: 'all' },
   facultyName: { type: String },
   facultyId: { type: String },

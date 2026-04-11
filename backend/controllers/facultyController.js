@@ -1,6 +1,8 @@
 import Note from '../models/Note.js';
 import Assignment from '../models/Assignment.js';
 import Announcement from '../models/Announcement.js';
+import Notification from '../models/Notification.js';
+import User from '../models/User.js';
 
 export const uploadNote = async (req, res) => {
   try {
@@ -53,10 +55,37 @@ export const deleteAssignment = async (req, res) => {
 
 export const createAnnouncement = async (req, res) => {
   try {
-    const ann = new Announcement({ ...req.body, author: req.user.id });
+    // Create standard Announcement
+    const { title, text, content, priority, department, year } = req.body;
+    const titleToSave = title || 'Faculty Announcement';
+    const contentToSave = content || text || req.body.msg;
+    const finalPriority = priority || 'normal';
+
+    const facultyUser = await User.findById(req.user.id);
+    const ann = new Announcement({ title: titleToSave, content: contentToSave, author: req.user.id });
     await ann.save();
+
+    // Broadcast to Notification system so targeted students see it
+    const notif = new Notification({
+      title: titleToSave + (finalPriority === 'urgent' ? ' [URGENT]' : ''),
+      content: contentToSave,
+      type: 'announcement',  // Maps to "Announcement" tab in StudentNotifications.jsx
+      targetAudience: 'students', // Targeted at students
+      targetType: 'all',     
+      department: department || "", // Target specific department if provided
+      year: year || "",             // Target specific year if provided
+      course: "",             
+      author: req.user.id
+    });
+    
+    await notif.save();
+    console.log("Targeted Notification broadcasted:", notif._id);
+
     res.status(201).json(ann);
-  } catch (err) { res.status(500).json({ message: err.message }); }
+  } catch (err) {
+    console.error("Error creating announcement:", err);
+    res.status(500).json({ message: err.message }); 
+  }
 };
 
 export const getAnnouncements = async (req, res) => {
@@ -66,7 +95,6 @@ export const getAnnouncements = async (req, res) => {
   } catch (err) { res.status(500).json({ message: err.message }); }
 };
 
-import User from '../models/User.js';
 
 export const getStudents = async (req, res) => {
   try {
@@ -81,7 +109,6 @@ export const getStudents = async (req, res) => {
   }
 };
 
-import Notification from '../models/Notification.js';
 
 export const getNotifications = async (req, res) => {
   try {
